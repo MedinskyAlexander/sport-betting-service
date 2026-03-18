@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: betting-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      enable-auto-commit: false
+      max-poll-records: 50
+      auto-offset-reset: latest
+      group-id: ${spring.application.name}
+      client-id: ${spring.application.name}
+      value-deserializer: com.sport.betting.api.handler.EventOutcomeMessageDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      ack-mode: record
+  datasource:
+    url: jdbc:h2:mem:betting-db
+    username: sa
+    password: sa
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: ${spring.application.name}
+    send-message-timeout: 3000
+
+app:
+  kafka-topics:
+    event-outcomes: event-outcomes
+  rocketmq-topics:
+    bet-settlements: bet-settlements
+server:
+  port: 8081
